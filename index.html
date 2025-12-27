@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تخيلات الطلاب - خدمات تعليمية متكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        :root {
+            --primary: #2C3E50; --secondary: #3498DB; --accent: #E74C3C;
+            --whatsapp: #25D366; --light: #F8F9FA; --dark: #2C3E50;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        body { background: #f8fafc; color: var(--dark); line-height: 1.7; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-link:hover { background: var(--light); color: var(--secondary); }
+        .whatsapp-btn { background: var(--whatsapp); color: white; }
+        .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; }
+        
+        /* قسم الهيرو */
+        .hero {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        
+        /* الخدمات */
+        .services { padding: 80px 0; background: white; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--secondary);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .price-badge {
+            display: inline-block;
+            background: var(--whatsapp);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* كيف نعمل */
+        .how-we-work { padding: 80px 0; background: #f8fafc; }
+        .steps-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* اتصل بنا */
+        .contact-cta {
+            padding: 100px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        .whatsapp-info {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 40px auto;
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .whatsapp-info i {
+            font-size: 4rem;
+            color: var(--whatsapp);
+            margin-bottom: 20px;
+        }
+        
+        /* الفوتر */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 {
+            margin-bottom: 20px;
+            color: white;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+        }
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* زر واتساب عائم */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+        .whatsapp-float {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--whatsapp);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .step-item { flex-direction: column; text-align: center; }
+            .floating-whatsapp { bottom: 20px; left: 20px; right: 20px; }
+            .whatsapp-float { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>تخيلات الطلاب</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="#services" class="nav-link"><i class="fas fa-list-check"></i> الخدمات</a>
+                <a href="#how" class="nav-link"><i class="fas fa-play-circle"></i> كيف نعمل</a>
+                <a href="#contact" class="nav-link whatsapp-btn"><i class="fab fa-whatsapp"></i> طلب خدمة</a>
+            </div>
+            <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">خدمات تعليمية متكاملة بجودة عالية</h1>
+            <p class="animate__animated animate__fadeInUp">نحول أفكارك إلى واقع متميز - حل واجبات، بحوث، مشاريع، عروض بوربوينت، تلخيص، ترجمة</p>
+            <div class="animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <a href="#services" class="btn btn-primary"><i class="fas fa-rocket"></i> استعرض خدماتنا</a>
+                <a href="https://wa.me/966564390981" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا المتكاملة</h2>
+            <div class="services-grid">
+                <div class="service-card animate__animated" data-animate="fadeInUp">
+                    <div class="service-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>حل الواجبات</h3>
+                    <p>حل واجبات بكافة التخصصات بدقة عالية</p>
+                    <span class="price-badge">من 55 ريال</span>
+                </div>
+                <div class="service-card animate__animated" data-animate="fadeInUp" data-delay="0.2s">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <h3>البحوث العلمية</h3>
+                    <p>إعداد بحوث أكاديمية متكاملة</p>
+                    <span class="price-badge">من 120 ريال</span>
+                </div>
+                <div class="service-card animate__animated" data-animate="fadeInUp" data-delay="0.4s">
+                    <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>مشاريع التخرج</h3>
+                    <p>تصميم وتنفيذ مشاريع التخرج</p>
+                    <span class="price-badge">من 200 ريال</span>
+                </div>
+                <div class="service-card animate__animated" data-animate="fadeInUp" data-delay="0.6s">
+                    <div class="service-icon"><i class="fas fa-presentation"></i></div>
+                    <h3>عروض بوربوينت</h3>
+                    <p>تصميم عروض تقديمية احترافية</p>
+                    <span class="price-badge">من 80 ريال</span>
+                </div>
+                <div class="service-card animate__animated" data-animate="fadeInUp" data-delay="0.8s">
+                    <div class="service-icon"><i class="fas fa-book"></i></div>
+                    <h3>تلخيص الكتب</h3>
+                    <p>تلخيص المقررات الدراسية</p>
+                    <span class="price-badge">من 70 ريال</span>
+                </div>
+                <div class="service-card animate__animated" data-animate="fadeInUp" data-delay="1s">
+                    <div class="service-icon"><i class="fas fa-language"></i></div>
+                    <h3>خدمات الترجمة</h3>
+                    <p>ترجمة احترافية من وإلى جميع اللغات</p>
+                    <span class="price-badge">من 65 ريال</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف نعمل -->
+    <section class="how-we-work" id="how">
+        <div class="container">
+            <h2 class="section-title">كيف نعمل؟</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3>تقديم الطلب</h3>
+                        <p>تواصل معنا عبر واتساب وقدم تفاصيل خدمتك</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3>عرض السعر</h3>
+                        <p>نقدم لك سعراً مناسباً ووقت التسليم</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3>بدء العمل</h3>
+                        <p>نبدأ العمل فور الموافقة على السعر</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3>تسليم العمل</h3>
+                        <p>نرسل لك العمل مكتملاً قبل الموعد المتفق عليه</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- اتصل بنا -->
+    <section class="contact-cta" id="contact">
+        <div class="container">
+            <h2>جاهزون لمساعدتك!</h2>
+            <p>تواصل معنا الآن واحصل على خدمتك بأفضل سعر</p>
+            
+            <div class="whatsapp-info">
+                <i class="fab fa-whatsapp"></i>
+                <h3>+966 56 439 0981</h3>
+                <p>متوفرون 24/7 للرد على استفساراتك</p>
+                <a href="https://wa.me/966564390981" class="btn btn-whatsapp" target="_blank" style="margin-top: 20px;">
+                    <i class="fab fa-whatsapp"></i> ابدأ محادثة واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>تخيلات الطلاب</h3>
+                    <p>خدمات تعليمية متكاملة بجودة عالية ودقة متناهية</p>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#how">كيف نعمل</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>الخدمات</h3>
+                    <ul>
+                        <li><a href="#services">حل الواجبات</a></li>
+                        <li><a href="#services">البحوث العلمية</a></li>
+                        <li><a href="#services">المشاريع الجامعية</a></li>
+                        <li><a href="#services">العروض التقديمية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>معلومات التواصل</h3>
+                    <p><i class="fab fa-whatsapp"></i> +966 56 439 0981</p>
+                    <p><i class="fas fa-clock"></i> متوفرون 24 ساعة</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>© 2024 تخيلات الطلاب. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم -->
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/966564390981" target="_blank" class="whatsapp-float">
+            <i class="fab fa-whatsapp"></i>
+            <span>اطلب خدمتك الآن</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // القائمة المتنقلة
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenu.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // أنيميشن للبطاقات
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const animateType = entry.target.getAttribute('data-animate');
+                        const delay = entry.target.getAttribute('data-delay') || '0s';
+                        entry.target.style.animationDelay = delay;
+                        entry.target.classList.add('animate__animated', `animate__${animateType}`);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('[data-animate]').forEach(item => {
+                observer.observe(item);
+            });
+            
+            // التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // تحديث الشريط العلوي عند التمرير
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if(window.scrollY > 100) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
